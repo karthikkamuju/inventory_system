@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management — Order History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2rem;
+            background-color: #fafafa;
+            color: #222;
+        }
+        h1 {
+            margin-bottom: 1rem;
+        }
+        .toolbar {
+            display: flex;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+        .btn {
+            padding: 0.48rem 0.9rem;
+            text-decoration: none;
+            background-color: #1f6feb;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            display: inline-block;
+        }
+        .btn-success {
+            background-color: #2e7d32;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.65rem 0.75rem;
+            text-align: left;
+        }
+        th {
+            background-color: #f0f2f5;
+        }
+    </style>
+</head>
+<body>
+    <h1>Order History</h1>
+
+    <div class="toolbar">
+        <a href="{% url 'product_list' %}" class="btn">Back to Inventory</a>
+        <a href="{% url 'create_order' %}" class="btn btn-success">New Order</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Order #</th>
+                <th>Product</th>
+                <th>SKU</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+                <th>Placed At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+                <tr>
+                    <td>{{ order.id }}</td>
+                    <td>{{ order.product.name }}</td>
+                    <td>{{ order.product.sku }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>{{ order.product.price }}</td>
+                    <td>{{ order.total_price }}</td>
+                    <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="7">No orders placed yet.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
